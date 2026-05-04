@@ -1,0 +1,81 @@
+cli:
+  name: qualtrics-survey-api
+  env_prefix: QUALTRICS_SURVEY_API
+  version: "0.1.0"
+
+environments:
+  production: https://yul1.qualtrics.com/API/v3
+
+security_schemes:
+  api_token:
+    type: apiKey
+    in: header
+    name: X-API-TOKEN
+
+security:
+  - api_token: []
+  - public_oauth2: []
+
+client_settings:
+  opts:
+    api_key:
+      type: string
+      read_env: QUALTRICS_SURVEY_API_API_KEY
+      auth:
+        security_scheme: api_token
+
+resources:
+  survey-quotas:
+    methods:
+      get-all: "get /survey-definitions/{surveyId}/quotas"
+      create-new-quota: "post /survey-definitions/{surveyId}/quotas"
+      get-definition: "get /survey-definitions/{surveyId}/quotas/{quotaId}"
+      update-definition: "put /survey-definitions/{surveyId}/quotas/{quotaId}"
+      delete-quota: "delete /survey-definitions/{surveyId}/quotas/{quotaId}"
+      list-quota-groups: "get /survey-definitions/{surveyId}/quotagroups"
+      create-quota-group: "post /survey-definitions/{surveyId}/quotagroups"
+      get-quota-group-definition: "get /survey-definitions/{surveyId}/quotagroups/{quotaGroupId}"
+      update-quota-group-definition: "put /survey-definitions/{surveyId}/quotagroups/{quotaGroupId}"
+      remove-quota-group: "delete /survey-definitions/{surveyId}/quotagroups/{quotaGroupId}"
+  surveys:
+    methods:
+      create-definition: "post /survey-definitions"
+      get-definition: "get /survey-definitions/{surveyId}"
+      remove-definition: "delete /survey-definitions/{surveyId}"
+      get-metadata: "get /survey-definitions/{surveyId}/metadata"
+      update-metadata: "put /survey-definitions/{surveyId}/metadata"
+  survey-questions:
+    methods:
+      get-list: "get /survey-definitions/{surveyId}/questions"
+      create-new-question: "post /survey-definitions/{surveyId}/questions"
+      get-definition: "get /survey-definitions/{surveyId}/questions/{questionId}"
+      update-definition: "put /survey-definitions/{surveyId}/questions/{questionId}"
+      remove-question: "delete /survey-definitions/{surveyId}/questions/{questionId}"
+  survey-blocks:
+    methods:
+      create-new-block: "post /survey-definitions/{surveyId}/blocks"
+      get-definition-block: "get /survey-definitions/{surveyId}/blocks/{blockId}"
+      update-definition-block: "put /survey-definitions/{surveyId}/blocks/{blockId}"
+      remove-block: "delete /survey-definitions/{surveyId}/blocks/{blockId}"
+  survey-flows:
+    methods:
+      get-flow-definition: "get /survey-definitions/{surveyId}/flow"
+      update-definition: "put /survey-definitions/{surveyId}/flow"
+      update-flow-element-definition: "put /survey-definitions/{surveyId}/flow/{flowId}"
+  survey-versions:
+    methods:
+      list: "get /survey-definitions/{surveyId}/versions"
+      create-new-version: "post /survey-definitions/{surveyId}/versions"
+      get-definition: "get /survey-definitions/{surveyId}/versions/{versionId}"
+  survey-options:
+    methods:
+      get-options: "get /survey-definitions/{surveyId}/options"
+      update-options: "put /survey-definitions/{surveyId}/options"
+  survey-languages:
+    methods:
+      get-available-languages: "get /surveys/{surveyId}/languages"
+      update-enabled-languages: "put /surveys/{surveyId}/languages"
+  survey-translations:
+    methods:
+      get-by-survey-id-and-language-code: "get /surveys/{surveyId}/translations/{languageCode}"
+      update-translations: "put /surveys/{surveyId}/translations/{languageCode}"
